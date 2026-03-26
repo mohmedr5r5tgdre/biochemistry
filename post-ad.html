@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أضف إعلانك مجاناً - MA Market</title>
+    <meta name="description" content="أضف إعلانك مجاناً على MA Market. صوّر منتجك، حدد السعر، وتواصل مع المشترين">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <span class="logo-m">M</span><span class="logo-a">A</span>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">MA Market</span>
+                    <span class="logo-sub">سوق التبادل</span>
+                </div>
+            </a>
+            <div class="nav-search">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="heroSearchInput" placeholder="ابحث عن أي شيء..." class="search-input">
+                    <button class="search-btn" onclick="performSearch()">بحث</button>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="post-ad.html" class="btn-post-nav" style="background:linear-gradient(135deg,var(--success),#059669);">
+                    <i class="fas fa-plus"></i>
+                    <span>أضف إعلانك</span>
+                </a>
+                <button class="nav-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-search">
+                <input type="text" placeholder="ابحث هنا..." id="mobileSearchInput">
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <nav class="mobile-nav">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="listings.html"><i class="fas fa-th-list"></i> كل الإعلانات</a>
+                <a href="post-ad.html" class="active"><i class="fas fa-plus-circle"></i> أضف إعلان</a>
+                <a href="index.html#about"><i class="fas fa-info-circle"></i> عن الموقع</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero">
+        <div class="container">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                <a href="index.html" style="color:rgba(255,255,255,0.6);font-size:0.85rem;">الرئيسية</a>
+                <i class="fas fa-angle-left" style="color:rgba(255,255,255,0.4);font-size:0.8rem;"></i>
+                <span style="color:var(--white);font-size:0.85rem;">أضف إعلان</span>
+            </div>
+            <h1>أضف إعلانك مجاناً <i class="fas fa-tag" style="color:var(--accent);"></i></h1>
+            <p>أرفع صور منتجك، حدد سعرك، واستقبل اتصالات المشترين مباشرة!</p>
+        </div>
+    </section>
+
+    <!-- ===== FORM SECTION ===== -->
+    <main class="post-ad-page" id="mainForm">
+        <div class="container">
+            <div class="post-ad-form-wrapper">
+
+                <!-- Progress Bar -->
+                <div style="background:var(--white);border-radius:var(--radius-lg);padding:20px 28px;margin-bottom:20px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                        <span style="font-size:0.85rem;font-weight:600;color:var(--gray-600);">اكتمال النموذج</span>
+                        <span style="font-size:0.85rem;font-weight:700;color:var(--accent);" id="progressPercent">0%</span>
+                    </div>
+                    <div style="height:6px;background:var(--gray-100);border-radius:99px;overflow:hidden;">
+                        <div id="progressBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:99px;transition:width 0.4s ease;"></div>
+                    </div>
+                </div>
+
+                <!-- Card 1: Product Info -->
+                <div class="form-card" id="card1">
+                    <div class="form-card-header">
+                        <div class="form-card-icon"><i class="fas fa-info-circle"></i></div>
+                        <div>
+                            <h3>معلومات المنتج</h3>
+                            <p>أدخل تفاصيل واضحة عن منتجك</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">عنوان الإعلان <span class="required">*</span></label>
+                        <input type="text" id="title" class="form-control" placeholder="مثال: آيفون 13 برو - حالة ممتازة" maxlength="100" oninput="updateProgress()">
+                        <div style="display:flex;justify-content:space-between;margin-top:4px;">
+                            <small style="color:var(--gray-400);font-size:0.72rem;">اجعل العنوان واضحاً ومختصراً</small>
+                            <small id="titleCount" style="color:var(--gray-400);font-size:0.72rem;">0/100</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="category">الفئة <span class="required">*</span></label>
+                            <select id="category" class="form-control" onchange="updateProgress()">
+                                <option value="">اختر الفئة...</option>
+                                <option value="electronics">📱 إلكترونيات</option>
+                                <option value="clothes">👕 ملابس</option>
+                                <option value="furniture">🛋️ أثاث</option>
+                                <option value="cars">🚗 سيارات</option>
+                                <option value="realestate">🏠 عقارات</option>
+                                <option value="books">📚 كتب</option>
+                                <option value="sports">⚽ رياضة</option>
+                                <option value="others">📦 أخرى</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="condition">حالة المنتج <span class="required">*</span></label>
+                            <select id="condition" class="form-control" onchange="updateProgress()">
+                                <option value="">اختر الحالة...</option>
+                                <option value="جديد">✨ جديد</option>
+                                <option value="مستعمل - ممتاز">⭐ مستعمل - ممتاز</option>
+                                <option value="مستعمل - جيد جداً">👍 مستعمل - جيد جداً</option>
+                                <option value="مستعمل - جيد">✔️ مستعمل - جيد</option>
+                                <option value="للإيجار">🔑 للإيجار</option>
+                                <option value="للتبادل">🔄 للتبادل</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:16px;">
+                        <label for="description">وصف المنتج <span class="required">*</span></label>
+                        <textarea id="description" class="form-control" placeholder="اكتب وصفاً تفصيلياً لمنتجك: المواصفات، سبب البيع، أي معلومات مهمة..." maxlength="1000" rows="5" oninput="updateProgress()"></textarea>
+                        <div style="display:flex;justify-content:space-between;margin-top:4px;">
+                            <small style="color:var(--gray-400);font-size:0.72rem;">وصف جيد يزيد من فرص البيع</small>
+                            <small id="descCount" style="color:var(--gray-400);font-size:0.72rem;">0/1000</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Photos -->
+                <div class="form-card" id="card2">
+                    <div class="form-card-header">
+                        <div class="form-card-icon" style="background:linear-gradient(135deg,var(--accent),var(--accent-dark));"><i class="fas fa-camera"></i></div>
+                        <div>
+                            <h3>صور المنتج</h3>
+                            <p>أضف حتى 6 صور (اختياري - تزيد فرص البيع)</p>
+                        </div>
+                    </div>
+
+                    <div class="image-upload-area" id="uploadArea">
+                        <input type="file" id="imageInput" accept="image/*" multiple onchange="handleImageUpload(this)">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">اسحب الصور هنا أو اضغط للاختيار</div>
+                        <div class="upload-hint">
+                            <i class="fas fa-info-circle"></i>
+                            JPG, PNG - حجم أقصى 5MB لكل صورة - حتى 6 صور
+                        </div>
+                    </div>
+                    <div class="image-previews" id="imagePreviews"></div>
+
+                    <!-- Photo Tips -->
+                    <div style="margin-top:16px;padding:14px 16px;background:rgba(41,82,163,0.04);border-radius:var(--radius);border:1px solid rgba(41,82,163,0.1);">
+                        <p style="font-size:0.78rem;color:var(--gray-500);display:flex;gap:6px;align-items:flex-start;">
+                            <i class="fas fa-lightbulb" style="color:var(--warning);margin-top:1px;"></i>
+                            <span><strong>نصيحة:</strong> الإعلانات التي تحتوي على صور تحصل على 5 أضعاف المشاهدات. صوّر المنتج في ضوء جيد ومن زوايا مختلفة.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Price & Location -->
+                <div class="form-card" id="card3">
+                    <div class="form-card-header">
+                        <div class="form-card-icon" style="background:linear-gradient(135deg,var(--success),#059669);"><i class="fas fa-tag"></i></div>
+                        <div>
+                            <h3>السعر والموقع</h3>
+                            <p>حدد السعر المطلوب ومكانك</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="price">السعر (جنيه مصري)</label>
+                            <div style="position:relative;">
+                                <input type="number" id="price" class="form-control" placeholder="0" min="0" style="padding-left:60px;" oninput="updateProgress()">
+                                <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:0.8rem;color:var(--gray-400);font-weight:600;">جنيه</span>
+                            </div>
+                            <small style="color:var(--gray-400);font-size:0.72rem;display:block;margin-top:4px;">اتركه 0 إذا كنت تريد الاتفاق على السعر</small>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="location">المنطقة / المحافظة <span class="required">*</span></label>
+                            <input type="text" id="location" class="form-control" placeholder="مثال: القاهرة - مدينة نصر" oninput="updateProgress()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: Contact Info -->
+                <div class="form-card" id="card4">
+                    <div class="form-card-header">
+                        <div class="form-card-icon" style="background:linear-gradient(135deg,#25d366,#128c7e);"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h3>بيانات التواصل</h3>
+                            <p>المشترون سيتواصلون معك على هذه البيانات</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="sellerName">اسمك <span class="required">*</span></label>
+                            <input type="text" id="sellerName" class="form-control" placeholder="اسمك الكامل" oninput="updateProgress()">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label for="phone">رقم الهاتف / واتساب <span class="required">*</span></label>
+                            <input type="tel" id="phone" class="form-control" placeholder="01xxxxxxxxx" maxlength="11" oninput="updateProgress()">
+                        </div>
+                    </div>
+
+                    <!-- Privacy Note -->
+                    <div style="margin-top:16px;padding:14px 16px;background:rgba(16,185,129,0.05);border-radius:var(--radius);border:1px solid rgba(16,185,129,0.15);">
+                        <p style="font-size:0.78rem;color:var(--gray-500);display:flex;gap:6px;align-items:flex-start;">
+                            <i class="fas fa-shield-alt" style="color:var(--success);margin-top:1px;"></i>
+                            <span>بياناتك آمنة تماماً. لن تظهر إلا للمهتمين بشراء منتجك فقط.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Terms & Submit -->
+                <div class="form-card">
+                    <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:24px;padding:16px;background:var(--gray-50);border-radius:var(--radius);">
+                        <input type="checkbox" id="termsCheck" style="width:18px;height:18px;margin-top:2px;accent-color:var(--primary);flex-shrink:0;">
+                        <label for="termsCheck" style="font-size:0.85rem;color:var(--gray-600);cursor:pointer;line-height:1.5;">
+                            أوافق على شروط الاستخدام. أقر بأن المنتج المعروض حقيقي وأن البيانات المدخلة صحيحة.
+                            MA Market غير مسؤول عن أي نزاعات بين البائع والمشتري.
+                        </label>
+                    </div>
+
+                    <button class="btn-submit" onclick="submitAd()">
+                        <i class="fas fa-paper-plane"></i>
+                        نشر الإعلان مجاناً الآن
+                    </button>
+
+                    <p style="text-align:center;margin-top:14px;font-size:0.8rem;color:var(--gray-400);">
+                        <i class="fas fa-lock"></i> إعلانك آمن وسيظهر فوراً على الموقع
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Success Message -->
+    <div id="successSection" class="success-page hidden">
+        <div class="success-card">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+            <h2>تم نشر إعلانك بنجاح! 🎉</h2>
+            <p>إعلانك أصبح مرئياً الآن لجميع زوار الموقع. المشترون سيتواصلون معك مباشرة على رقم هاتفك.</p>
+            <div style="background:var(--gray-50);border-radius:var(--radius-lg);padding:16px;margin:20px 0;text-align:right;">
+                <p style="font-size:0.85rem;color:var(--gray-600);">
+                    <i class="fas fa-lightbulb" style="color:var(--warning);"></i>
+                    <strong>نصيحة:</strong> شارك إعلانك على واتساب وفيسبوك لتحصل على زوار أكثر!
+                </p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+                <a href="listings.html" class="btn-primary" style="justify-content:center;text-decoration:none;">
+                    <i class="fas fa-th-large"></i> عرض كل الإعلانات
+                </a>
+                <button onclick="addAnotherAd()" style="padding:12px;border-radius:var(--radius-full);border:2px solid var(--gray-200);color:var(--gray-600);font-size:0.9rem;font-weight:600;transition:var(--transition);" onmouseover="this.style.background='var(--gray-100)'" onmouseout="this.style.background='transparent'">
+                    <i class="fas fa-plus"></i> أضف إعلاناً آخر
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2024 MA Market - Mohamed Atef | جميع الحقوق محفوظة</p>
+                <p>Tel: <a href="tel:01013681141">01013681141</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/201013681141" target="_blank" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="floating-pulse"></span>
+    </a>
+
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/post-ad.js"></script>
+</body>
+</html>

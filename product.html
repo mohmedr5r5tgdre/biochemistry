@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الإعلان - MA Market</title>
+    <meta name="description" content="عرض تفاصيل المنتج على MA Market">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <span class="logo-m">M</span><span class="logo-a">A</span>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">MA Market</span>
+                    <span class="logo-sub">سوق التبادل</span>
+                </div>
+            </a>
+            <div class="nav-search">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="heroSearchInput" placeholder="ابحث عن أي شيء..." class="search-input">
+                    <button class="search-btn" onclick="performSearch()">بحث</button>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="post-ad.html" class="btn-post-nav">
+                    <i class="fas fa-plus"></i>
+                    <span>أضف إعلانك</span>
+                </a>
+                <button class="nav-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-search">
+                <input type="text" placeholder="ابحث هنا..." id="mobileSearchInput">
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <nav class="mobile-nav">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="listings.html"><i class="fas fa-th-list"></i> كل الإعلانات</a>
+                <a href="post-ad.html"><i class="fas fa-plus-circle"></i> أضف إعلان</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="product-detail-page">
+        <div class="container">
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-spinner">
+                <div class="spinner"></div>
+                <span>جاري تحميل الإعلان...</span>
+            </div>
+
+            <!-- Not Found State -->
+            <div id="notFoundState" class="hidden" style="text-align:center;padding:80px 20px;">
+                <i class="fas fa-exclamation-circle" style="font-size:4rem;color:var(--gray-300);margin-bottom:16px;display:block;"></i>
+                <h3 style="font-size:1.3rem;color:var(--gray-600);margin-bottom:8px;">الإعلان غير موجود</h3>
+                <p style="color:var(--gray-400);margin-bottom:24px;">ربما تم حذف هذا الإعلان أو الرابط غير صحيح</p>
+                <a href="listings.html" class="btn-primary" style="display:inline-flex;">
+                    <i class="fas fa-arrow-right"></i> تصفح الإعلانات
+                </a>
+            </div>
+
+            <!-- Product Content -->
+            <div id="productContent" class="hidden">
+
+                <!-- Breadcrumb -->
+                <nav class="breadcrumb" id="breadcrumb">
+                    <a href="index.html">الرئيسية</a>
+                    <span class="sep"><i class="fas fa-angle-left"></i></span>
+                    <a href="listings.html">الإعلانات</a>
+                    <span class="sep"><i class="fas fa-angle-left"></i></span>
+                    <span id="breadcrumbCat"></span>
+                    <span class="sep"><i class="fas fa-angle-left"></i></span>
+                    <span id="breadcrumbTitle" style="color:var(--gray-700);"></span>
+                </nav>
+
+                <!-- Product Layout -->
+                <div class="product-layout">
+
+                    <!-- Left: Gallery + Info -->
+                    <div>
+                        <!-- Image Gallery -->
+                        <div class="product-gallery" id="gallerySection">
+                            <div class="gallery-main" id="galleryMain">
+                                <div class="no-image">
+                                    <i class="fas fa-image"></i>
+                                    <span>لا توجد صور لهذا الإعلان</span>
+                                </div>
+                            </div>
+                            <div class="gallery-thumbs" id="galleryThumbs" style="display:none;"></div>
+                        </div>
+
+                        <!-- Product Info -->
+                        <div class="product-info-card">
+                            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;">
+                                <span class="card-category" id="productCategory" style="font-size:0.8rem;padding:5px 14px;"></span>
+                                <span style="font-size:0.75rem;color:var(--gray-400);" id="productDate"></span>
+                            </div>
+                            <h2 id="productTitle"></h2>
+
+                            <div class="product-price-big" id="productPrice"></div>
+
+                            <div class="product-meta-tags" id="productMetaTags"></div>
+
+                            <div class="product-desc-title">
+                                <i class="fas fa-align-right" style="color:var(--primary);"></i>
+                                وصف المنتج
+                            </div>
+                            <p class="product-desc-text" id="productDescription"></p>
+
+                            <!-- Share Section -->
+                            <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--gray-100);">
+                                <p style="font-size:0.8rem;font-weight:600;color:var(--gray-600);margin-bottom:10px;">
+                                    <i class="fas fa-share-alt"></i> شارك هذا الإعلان
+                                </p>
+                                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                                    <button onclick="shareWhatsApp()" style="background:rgba(37,211,102,0.1);color:#16a34a;border:1px solid rgba(37,211,102,0.2);padding:8px 16px;border-radius:var(--radius-full);font-size:0.8rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='#25d366';this.style.color='white';" onmouseout="this.style.background='rgba(37,211,102,0.1)';this.style.color='#16a34a';">
+                                        <i class="fab fa-whatsapp"></i> واتساب
+                                    </button>
+                                    <button onclick="copyLink()" style="background:rgba(41,82,163,0.1);color:var(--primary);border:1px solid rgba(41,82,163,0.2);padding:8px 16px;border-radius:var(--radius-full);font-size:0.8rem;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;transition:all 0.2s;" onmouseover="this.style.background='var(--primary)';this.style.color='white';" onmouseout="this.style.background='rgba(41,82,163,0.1)';this.style.color='var(--primary)';">
+                                        <i class="fas fa-link"></i> نسخ الرابط
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Seller Card -->
+                    <div>
+                        <div class="seller-card">
+                            <p class="seller-card-title">
+                                <i class="fas fa-user-circle"></i> معلومات البائع
+                            </p>
+
+                            <div class="seller-info">
+                                <div class="seller-avatar" id="sellerAvatar">؟</div>
+                                <div class="seller-details">
+                                    <h4 id="sellerName"></h4>
+                                    <span>بائع على MA Market</span>
+                                </div>
+                            </div>
+
+                            <!-- Seller Stats -->
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px;">
+                                <div style="background:var(--gray-50);border-radius:var(--radius);padding:12px;text-align:center;">
+                                    <div style="font-size:1.2rem;font-weight:800;color:var(--primary);" id="sellerAdsCount">0</div>
+                                    <div style="font-size:0.72rem;color:var(--gray-400);">إعلان</div>
+                                </div>
+                                <div style="background:var(--gray-50);border-radius:var(--radius);padding:12px;text-align:center;">
+                                    <div style="font-size:1.2rem;font-weight:800;color:var(--warning);">⭐⭐⭐⭐⭐</div>
+                                    <div style="font-size:0.72rem;color:var(--gray-400);">التقييم</div>
+                                </div>
+                            </div>
+
+                            <div class="seller-contact-btns">
+                                <a id="callBtn" href="tel:" class="btn-call">
+                                    <i class="fas fa-phone"></i>
+                                    <span id="callBtnText">اتصل بالبائع</span>
+                                </a>
+                                <a id="whatsappBtn" href="#" target="_blank" class="btn-whatsapp-contact">
+                                    <i class="fab fa-whatsapp"></i>
+                                    مراسلة على واتساب
+                                </a>
+                            </div>
+
+                            <div class="seller-warning">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>تحذير: لا تدفع أي أموال مسبقاً دون رؤية المنتج. تأكد من المنتج قبل الشراء.</span>
+                            </div>
+                        </div>
+
+                        <!-- Price Card -->
+                        <div style="background:linear-gradient(135deg,var(--primary),var(--primary-light));border-radius:var(--radius-xl);padding:24px;margin-top:16px;text-align:center;box-shadow:0 8px 24px rgba(26,58,107,0.2);">
+                            <p style="color:rgba(255,255,255,0.7);font-size:0.8rem;margin-bottom:8px;">السعر المطلوب</p>
+                            <div style="font-size:2rem;font-weight:900;color:var(--white);margin-bottom:4px;" id="sidebarPrice"></div>
+                            <p style="color:rgba(255,255,255,0.6);font-size:0.75rem;">قابل للتفاوض - تواصل مع البائع</p>
+                        </div>
+
+                        <!-- Safety Tips -->
+                        <div style="background:var(--white);border-radius:var(--radius-xl);padding:20px;margin-top:16px;box-shadow:var(--shadow-sm);border:1px solid var(--gray-100);">
+                            <h4 style="font-size:0.85rem;font-weight:700;color:var(--gray-700);margin-bottom:12px;">
+                                <i class="fas fa-shield-alt" style="color:var(--success);"></i> نصائح الشراء الآمن
+                            </h4>
+                            <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+                                <li style="font-size:0.78rem;color:var(--gray-500);display:flex;gap:6px;align-items:flex-start;">
+                                    <i class="fas fa-check-circle" style="color:var(--success);margin-top:2px;flex-shrink:0;"></i>
+                                    تفق على السعر قبل الذهاب
+                                </li>
+                                <li style="font-size:0.78rem;color:var(--gray-500);display:flex;gap:6px;align-items:flex-start;">
+                                    <i class="fas fa-check-circle" style="color:var(--success);margin-top:2px;flex-shrink:0;"></i>
+                                    فحص المنتج جيداً قبل الدفع
+                                </li>
+                                <li style="font-size:0.78rem;color:var(--gray-500);display:flex;gap:6px;align-items:flex-start;">
+                                    <i class="fas fa-check-circle" style="color:var(--success);margin-top:2px;flex-shrink:0;"></i>
+                                    تقابل في مكان عام آمن
+                                </li>
+                                <li style="font-size:0.78rem;color:var(--gray-500);display:flex;gap:6px;align-items:flex-start;">
+                                    <i class="fas fa-times-circle" style="color:var(--danger);margin-top:2px;flex-shrink:0;"></i>
+                                    لا ترسل أموال بدون تسلم المنتج
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Related Listings -->
+                <div style="margin-top:50px;">
+                    <div class="section-header" style="text-align:right;">
+                        <h2 class="section-title" style="font-size:1.4rem;">إعلانات مشابهة</h2>
+                    </div>
+                    <div class="listings-grid" id="relatedListings"></div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2024 MA Market - Mohamed Atef | جميع الحقوق محفوظة</p>
+                <p>Tel: <a href="tel:01013681141">01013681141</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal" onclick="closeContactModal(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-phone-alt"></i></div>
+                <h3 id="modalSellerName">تواصل مع البائع</h3>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product" id="modalProduct"></div>
+                <div class="contact-methods">
+                    <a id="modalPhone" href="tel:" class="contact-method phone-method">
+                        <i class="fas fa-phone"></i>
+                        <div><span>اتصل الآن</span><small id="modalPhoneNum"></small></div>
+                    </a>
+                    <a id="modalWhatsapp" href="https://wa.me/" target="_blank" class="contact-method whatsapp-method">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><span>واتساب</span><small>ابدأ محادثة</small></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/201013681141" target="_blank" class="floating-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="floating-pulse"></span>
+    </a>
+
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script>
+</body>
+</html>

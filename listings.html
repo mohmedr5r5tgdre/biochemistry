@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كل الإعلانات - MA Market</title>
+    <meta name="description" content="تصفح آلاف الإعلانات للبيع والتبادل في مصر على MA Market">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+        <nav class="navbar container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">
+                    <span class="logo-m">M</span><span class="logo-a">A</span>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-main">MA Market</span>
+                    <span class="logo-sub">سوق التبادل</span>
+                </div>
+            </a>
+            <div class="nav-search">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="heroSearchInput" placeholder="ابحث عن أي شيء..." class="search-input">
+                    <button class="search-btn" onclick="performSearch()">بحث</button>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <a href="post-ad.html" class="btn-post-nav">
+                    <i class="fas fa-plus"></i>
+                    <span>أضف إعلانك</span>
+                </a>
+                <button class="nav-menu-btn" id="navMenuBtn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-search">
+                <input type="text" placeholder="ابحث هنا..." id="mobileSearchInput">
+                <button onclick="performSearch()"><i class="fas fa-search"></i></button>
+            </div>
+            <nav class="mobile-nav">
+                <a href="index.html"><i class="fas fa-home"></i> الرئيسية</a>
+                <a href="listings.html" class="active"><i class="fas fa-th-list"></i> كل الإعلانات</a>
+                <a href="post-ad.html"><i class="fas fa-plus-circle"></i> أضف إعلان</a>
+                <a href="index.html#about"><i class="fas fa-info-circle"></i> عن الموقع</a>
+                <a href="tel:01013681141"><i class="fas fa-phone"></i> 01013681141</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero">
+        <div class="container">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+                <a href="index.html" style="color:rgba(255,255,255,0.6);font-size:0.85rem;">الرئيسية</a>
+                <i class="fas fa-angle-left" style="color:rgba(255,255,255,0.4);font-size:0.8rem;"></i>
+                <span style="color:var(--white);font-size:0.85rem;">الإعلانات</span>
+            </div>
+            <h1>كل الإعلانات</h1>
+            <p>تصفح أحدث إعلانات البيع والتبادل في مصر</p>
+        </div>
+    </section>
+
+    <!-- ===== LISTINGS PAGE CONTENT ===== -->
+    <main class="listings-page-content">
+        <div class="container">
+            <div class="listings-layout" id="listingsLayout">
+
+                <!-- Sidebar Filters -->
+                <aside class="sidebar-filters">
+                    <h3><i class="fas fa-filter"></i> تصفية النتائج</h3>
+
+                    <div class="filter-group">
+                        <label>الفئة</label>
+                        <select id="filterCategory">
+                            <option value="">كل الفئات</option>
+                            <option value="electronics">إلكترونيات</option>
+                            <option value="clothes">ملابس</option>
+                            <option value="furniture">أثاث</option>
+                            <option value="cars">سيارات</option>
+                            <option value="realestate">عقارات</option>
+                            <option value="books">كتب</option>
+                            <option value="sports">رياضة</option>
+                            <option value="others">أخرى</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>الحالة</label>
+                        <select id="filterCondition">
+                            <option value="">كل الحالات</option>
+                            <option value="جديد">جديد</option>
+                            <option value="مستعمل - ممتاز">مستعمل - ممتاز</option>
+                            <option value="مستعمل - جيد جداً">مستعمل - جيد جداً</option>
+                            <option value="مستعمل - جيد">مستعمل - جيد</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>السعر (جنيه)</label>
+                        <div class="price-range">
+                            <input type="number" id="filterMinPrice" placeholder="من" min="0">
+                            <input type="number" id="filterMaxPrice" placeholder="إلى" min="0">
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>المنطقة</label>
+                        <input type="text" id="filterLocation" placeholder="أدخل المنطقة...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label>ترتيب حسب</label>
+                        <select id="filterSort">
+                            <option value="newest">الأحدث أولاً</option>
+                            <option value="oldest">الأقدم أولاً</option>
+                            <option value="price_asc">السعر: من الأقل</option>
+                            <option value="price_desc">السعر: من الأعلى</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-filter-apply" onclick="applyFilters()">
+                        <i class="fas fa-search"></i> تطبيق الفلاتر
+                    </button>
+                    <button class="btn-filter-reset" onclick="resetFilters()">
+                        <i class="fas fa-times"></i> إعادة ضبط
+                    </button>
+
+                    <!-- Category Quick Links -->
+                    <div style="margin-top:24px;border-top:1px solid var(--gray-100);padding-top:20px;">
+                        <h3 style="font-size:0.85rem;margin-bottom:12px;"><i class="fas fa-th-large"></i> الفئات</h3>
+                        <div id="sidebarCatCounts"></div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="listings-main">
+                    <!-- Top Bar -->
+                    <div class="listings-top-bar">
+                        <div class="listings-count">
+                            عرض <strong id="resultsCount">0</strong> إعلان
+                            <span id="activeFilter" style="color:var(--accent);margin-right:8px;font-size:0.8rem;"></span>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px;">
+                            <select class="sort-select" id="sortSelect" onchange="sortListings(this.value)">
+                                <option value="newest">الأحدث أولاً</option>
+                                <option value="oldest">الأقدم أولاً</option>
+                                <option value="price_asc">السعر: الأقل</option>
+                                <option value="price_desc">السعر: الأعلى</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Search Pills -->
+                    <div class="filter-bar" style="margin-bottom:16px;" id="categoryPills">
+                        <button class="filter-btn active" data-filter="all" onclick="setFilter(this, 'all')">الكل</button>
+                        <button class="filter-btn" data-filter="electronics" onclick="setFilter(this, 'electronics')">إلكترونيات</button>
+                        <button class="filter-btn" data-filter="clothes" onclick="setFilter(this, 'clothes')">ملابس</button>
+                        <button class="filter-btn" data-filter="furniture" onclick="setFilter(this, 'furniture')">أثاث</button>
+                        <button class="filter-btn" data-filter="cars" onclick="setFilter(this, 'cars')">سيارات</button>
+                        <button class="filter-btn" data-filter="realestate" onclick="setFilter(this, 'realestate')">عقارات</button>
+                        <button class="filter-btn" data-filter="books" onclick="setFilter(this, 'books')">كتب</button>
+                        <button class="filter-btn" data-filter="sports" onclick="setFilter(this, 'sports')">رياضة</button>
+                        <button class="filter-btn" data-filter="others" onclick="setFilter(this, 'others')">أخرى</button>
+                    </div>
+
+                    <!-- Listings Grid -->
+                    <div class="listings-grid" id="listingsGrid"></div>
+
+                    <!-- No Results -->
+                    <div class="no-listings hidden" id="noListings">
+                        <div class="no-listings-content">
+                            <i class="fas fa-search"></i>
+                            <h3>لا توجد نتائج</h3>
+                            <p>جرب تغيير كلمة البحث أو إزالة الفلاتر</p>
+                            <button class="btn-primary" onclick="resetFilters()">
+                                <i class="fas fa-redo"></i> إعادة ضبط الفلاتر
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Load More -->
+                    <div id="loadMoreSection" class="listings-footer hidden">
+                        <button class="btn-outline-primary" onclick="loadMore()">
+                            <i class="fas fa-plus-circle"></i> عرض المزيد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2024 MA Market - Mohamed Atef | جميع الحقوق محفوظة</p>
+                <p>Tel: <a href="tel:01013681141">01013681141</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contactModal" onclick="closeContactModal(event)">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fas fa-phone-alt"></i></div>
+                <h3 id="modalSellerName">تواصل مع البائع</h3>
+            </div>
+            <div class="modal-body">
+                <div class="modal-product" id="modalProduct"></div>
+                <div class="contact-methods">
+                    <a id="modalPhone" href="tel:" class="contact-method phone-method">
+                        <i class="fas fa-phone"></i>
+                        <div><span>اتصل الآن</span><small id="modalPhoneNum"></small></div>
+                    </a>
+                    <a id="modalWhatsapp" href="https://wa.me/" target="_blank" class="contact-method whatsapp-method">
+                        <i class="fab fa-whatsapp"></i>
+                        <div><span>واتساب</span><small>ابدأ محادثة</small></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/201013681141" target="_blank" class="floating-whatsapp" title="تواصل معنا">
+        <i class="fab fa-whatsapp"></i>
+        <span class="floating-pulse"></span>
+    </a>
+
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/listings.js"></script>
+</body>
+</html>
